@@ -1,0 +1,10 @@
+# فایل‌ها و پوشه‌های ویندوز
+AppData/
+Thumbs.db
+.DS_Store
+
+# VSCode
+.vscode/
+
+# Node.js
+node_modules/

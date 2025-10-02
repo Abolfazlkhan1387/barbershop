@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>دسته‌بندی | زیباآرا</title>
+    <meta name="description" content="نمایش محصولات یک دسته‌بندی مشخص در فروشگاه زیباآرا.">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="topbar container">
+            <div class="brand">
+                <a class="logo" href="index.html" aria-label="خانه">
+                    <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#e91e63"/><path d="M20 36c6-2 8-10 12-10s6 8 12 10c-4 6-10 10-12 10s-8-4-12-10z" fill="#fff"/></svg>
+                    <span>زیباآرا</span>
+                </a>
+            </div>
+            <div class="search">
+                <input id="searchInput" type="search" placeholder="جستجوی محصول..." aria-label="جستجوی محصول">
+            </div>
+            <button id="cartButton" class="cart-button" aria-haspopup="dialog" aria-controls="miniCart" aria-label="سبد خرید">
+                <span class="icon">🛍️</span>
+                <span id="cartCount" class="badge">0</span>
+            </button>
+        </div>
+        <nav class="nav container" aria-label="دسته‌بندی‌ها">
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="products.html">پرفروش‌ها</a></li>
+                <li><a href="categories.html">محصولات</a></li>
+                <li><a href="contact.html">تماس با ما</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container section">
+        <h1 class="section-title" id="categoryTitle">دسته‌بندی</h1>
+        <div class="grid product-grid" id="productGrid"></div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year"></span> زیباآرا — کلیه حقوق محفوظ است.</p>
+            <nav aria-label="لینک‌های فوتر">
+                <a href="#">قوانین و مقررات</a>
+                <a href="#">حریم خصوصی</a>
+                <a href="contact.html">پشتیبانی</a>
+            </nav>
+        </div>
+    </footer>
+
+    <div class="mini-cart" id="miniCart" role="dialog" aria-modal="true" aria-labelledby="miniCartTitle" hidden>
+        <div class="mini-cart-header">
+            <h3 id="miniCartTitle">سبد خرید</h3>
+            <button id="closeCart" class="icon-btn" aria-label="بستن">✕</button>
+        </div>
+        <div id="miniCartBody" class="mini-cart-body" aria-live="polite"></div>
+        <div class="mini-cart-footer">
+            <div class="mini-cart-total">
+                <span>جمع کل:</span>
+                <strong id="miniCartTotal">0</strong>
+                <span>تومان</span>
+            </div>
+            <button class="button primary" id="checkoutBtn">ادامه فرایند خرید</button>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear().toString();
+      const params = new URLSearchParams(location.search);
+      const slug = params.get('slug') || '';
+      const map = {
+        face: { title: 'آرایش صورت' },
+        eyes: { title: 'آرایش چشم' },
+        lips: { title: 'لب و رژ' },
+        skin: { title: 'مراقبت پوست' },
+        hair: { title: 'مراقبت مو' },
+        tools: { title: 'ابزار و براش' }
+      };
+      const item = map[slug];
+      const titleEl = document.getElementById('categoryTitle');
+      if (item) {
+        titleEl.textContent = item.title;
+        document.title = item.title + ' | زیباآرا';
+      } else {
+        titleEl.textContent = 'دسته‌بندی';
+      }
+
+      // demo products per category
+      const productGrid = document.getElementById('productGrid');
+      const demoProducts = [
+        { id: slug + '-1', title: (item?.title || 'محصول') + ' ۱', price: 299000 },
+        { id: slug + '-2', title: (item?.title || 'محصول') + ' ۲', price: 459000 },
+        { id: slug + '-3', title: (item?.title || 'محصول') + ' ۳', price: 379000 }
+      ];
+      demoProducts.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.setAttribute('data-title', p.title);
+        card.setAttribute('data-price', String(p.price));
+        card.innerHTML = `
+          <div class="thumb" role="img" aria-label="${p.title}"></div>
+          <h3>${p.title}</h3>
+          <p class="price"><span>${(Number(p.price)).toLocaleString('fa-IR')}</span> تومان</p>
+          <button class="add-to-cart" data-id="${p.id}">افزودن به سبد</button>
+        `;
+        productGrid.appendChild(card);
+      });
+    </script>
+</body>
+</html>
+
+

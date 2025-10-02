@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>دسته‌بندی‌ها | زیباآرا</title>
+    <meta name="description" content="مرور دسته‌بندی‌های محصولات آرایشی و بهداشتی.">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="topbar container">
+            <div class="brand">
+                <a class="logo" href="index.html" aria-label="خانه">
+                    <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#e91e63"/><path d="M20 36c6-2 8-10 12-10s6 8 12 10c-4 6-10 10-12 10s-8-4-12-10z" fill="#fff"/></svg>
+                    <span>زیباآرا</span>
+                </a>
+            </div>
+            <div class="search">
+                <input id="searchInput" type="search" placeholder="جستجوی محصول..." aria-label="جستجوی محصول">
+                <div id="searchResults" class="search-results" role="listbox" aria-label="نتایج جستجو"></div>
+            </div>
+            <button id="cartButton" class="cart-button" aria-haspopup="dialog" aria-controls="miniCart" aria-label="سبد خرید">
+                <span class="icon">🛍️</span>
+                <span id="cartCount" class="badge">0</span>
+            </button>
+        </div>
+        <nav class="nav container" aria-label="دسته‌بندی‌ها">
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="categories.html" aria-current="page">محصولات</a></li>
+                <li><a href="contact.html">تماس با ما</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container section">
+        <h1 class="section-title">دسته‌بندی‌ها</h1>
+        <div class="grid-3">
+            <a href="category.html?slug=face" class="category-card has-image" style="background-image:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=60')">آرایش صورت</a>
+            <a href="category.html?slug=eyes" class="category-card has-image" style="background-image:url('https://images.unsplash.com/photo-1522335789203-9a9b1e72e89a?auto=format&fit=crop&w=800&q=60')">آرایش چشم</a>
+            <a href="category.html?slug=lips" class="category-card has-image" style="background-image:url('rozhelab.jpg')">لب و رژ</a>
+            <a href="category.html?slug=skin" class="category-card has-image" style="background-image:url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=60')">مراقبت پوست</a>
+            <a href="category.html?slug=hair" class="category-card has-image" style="background-image:url('https://images.unsplash.com/photo-1522335789203-9b8c2411f2f2?auto=format&fit=crop&w=800&q=60')">مراقبت مو</a>
+            <a href="category.html?slug=tools" class="category-card has-image" style="background-image:url('https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=800&q=60')">ابزار و براش</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year"></span> زیباآرا — کلیه حقوق محفوظ است.</p>
+            <nav aria-label="لینک‌های فوتر">
+                <a href="#">قوانین و مقررات</a>
+                <a href="#">حریم خصوصی</a>
+                <a href="contact.html">پشتیبانی</a>
+            </nav>
+        </div>
+    </footer>
+
+    <div class="mini-cart" id="miniCart" role="dialog" aria-modal="true" aria-labelledby="miniCartTitle" hidden>
+        <div class="mini-cart-header">
+            <h3 id="miniCartTitle">سبد خرید</h3>
+            <button id="closeCart" class="icon-btn" aria-label="بستن">✕</button>
+        </div>
+        <div id="miniCartBody" class="mini-cart-body" aria-live="polite"></div>
+        <div class="mini-cart-footer">
+            <div class="mini-cart-total">
+                <span>جمع کل:</span>
+                <strong id="miniCartTotal">0</strong>
+                <span>تومان</span>
+            </div>
+            <button class="button primary" id="checkoutBtn">ادامه فرایند خرید</button>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear().toString();</script>
+</body>
+</html>
+
+
